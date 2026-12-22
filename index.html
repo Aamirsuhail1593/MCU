@@ -24,6 +24,7 @@ label{display:flex;gap:12px;flex:1;padding:10px 0;align-items:center}
 input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:var(--doom)}
 li span{display:block;font-weight:600}li.seen span{text-decoration:line-through;color:var(--mute)}
 fieldset{border:1px solid var(--line);border-radius:6px;display:flex;flex-wrap:wrap;gap:4px 16px}fieldset label{flex:none;gap:6px;padding:6px 0}
+li.head{display:block;padding:16px 8px 6px;font-weight:600;color:var(--doom);border-bottom:2px solid var(--doom)}
 li button{border:0;background:none;color:var(--mute);white-space:nowrap;text-decoration:underline dotted}
 </style></head><body>
 <header><div><h1>Doomsday Countdown</h1><div id="left"></div><progress id="bar" max="1"></progress><small id="info"></small></div></header>
@@ -47,14 +48,15 @@ $('left').textContent=!set.length?'No titles':left?fmt(left)+' left':'All watche
 $('info').textContent=`${done.length} of ${set.length} watched, ${fmt(total-left)} of ${fmt(total)}. About ${Math.ceil(left/120)} days at 2 hours a day.`;
 $('tabs').replaceChildren(...Object.keys(views).map(v=>{const b=el('button',v);b.setAttribute('aria-pressed',v==view);b.onclick=()=>{view=v;draw()};return b}));
 const q=$('q').value.toLowerCase();
-$('list').replaceChildren(...set.filter(x=>x.t.toLowerCase().includes(q)).map(x=>{
+let last='';const group=x=>x.g=='l'?'Legacy TV':x.g=='n'?'Non-MCU films':'Phase '+[0,9,17,31,49,66].filter(n=>n<=all.indexOf(x)).length;
+$('list').replaceChildren(...set.filter(x=>x.t.toLowerCase().includes(q)).flatMap(x=>{
 const li=el('li'),lab=el('label'),c=el('input'),d=el('div'),b=el('button',fmt(mins(x)));
 c.type='checkbox';c.checked=!!s.seen[x.k];li.className=c.checked?'seen':'';
 c.onchange=()=>{s.seen[x.k]=c.checked;save();draw()};
 d.append(el('span',x.t),el('small',x.y+', '+(x.r>5?'the film itself':'★'.repeat(x.r))));lab.append(c,d);
 b.setAttribute('aria-label','Change running time of '+x.t);
 b.onclick=()=>{const i=el('input');i.type='number';i.min=1;i.value=mins(x);i.style.width='5em';i.setAttribute('aria-label','Minutes');i.onchange=()=>{if(+i.value>0)s.time[x.k]=Math.round(+i.value);save();draw()};i.onblur=()=>setTimeout(draw);b.replaceWith(i);i.focus()};
-li.append(lab,b);return li}))}
+li.append(lab,b);const name=group(x);if(name==last)return[li];last=name;const h=el('li',name);h.className='head';return[h,li]}))}
 const boxes=[5,4,3,2,1].map(n=>{const l=el('label'),c=el('input');c.type='checkbox';c.value=n;c.checked=picked.has(n);l.append(c,n+'★');$('stars').append(l);return c});
 const apply=()=>{picked=new Set(boxes.filter(c=>c.checked).map(c=>+c.value));s.stars=[...picked];save();draw()};
 $('apply').onclick=apply;$('clear').onclick=()=>{boxes.forEach(c=>c.checked=false);apply()};
