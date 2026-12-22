@@ -1,34 +1,359 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Doomsday Countdown: MCU watch tracker</title>
-<link rel="apple-touch-icon" href="apple-touch-icon.PNG"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Doomsday">
+<link rel="apple-touch-icon" href="apple-touch-icon.PNG"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Doomsday">
 <meta name="claude:search" content="A Marvel Cinematic Universe watch checklist in release order. Tick films and series as you watch them and see how much viewing time is left.">
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef1ee;--card:#fff;--ink:#14201b;--mute:#5a6b63;--line:#cfd8d2;--doom:#1d6b47;--on:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101814;--card:#18231d;--ink:#e6efe9;--mute:#93a79c;--line:#2b3b32;--doom:#62c793;--on:#08110c;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#101814;--card:#18231d;--ink:#e6efe9;--mute:#93a79c;--line:#2b3b32;--doom:#62c793;--on:#08110c;color-scheme:dark}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px Barlow,system-ui,sans-serif}
-main,header div{max-width:640px;margin:auto;padding:0 14px}
-header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:2px solid var(--doom);padding:10px 0;z-index:2}
-body:before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:3}
-h1{font:700 1rem Barlow,sans-serif;margin:0;color:var(--mute)}
-#left{font:700 2.6rem 'Barlow Condensed',Impact,sans-serif}
-progress{width:100%;height:8px;accent-color:var(--doom)}small{color:var(--mute)}
-nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
-button,input[type=search]{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:7px 11px}
-button[aria-pressed=true]{background:var(--doom);color:var(--on)}
-input[type=search]{width:100%}
-ul{list-style:none;padding:0;background:var(--card)}
-li{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:0 8px}
-label{display:flex;gap:12px;flex:1;padding:10px 0;align-items:center}
-input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:var(--doom)}
-li span{display:block;font-weight:600}li.seen span{text-decoration:line-through;color:var(--mute)}
-fieldset{border:1px solid var(--line);border-radius:6px;display:flex;flex-wrap:wrap;gap:4px 16px}fieldset label{flex:none;gap:6px;padding:6px 0}
-li.head{display:block;padding:16px 8px 6px;font-weight:600;color:var(--doom);border-bottom:2px solid var(--doom)}
-li button{border:0;background:none;color:var(--mute);white-space:nowrap;text-decoration:underline dotted}
+:root{
+  --bg:#09090b;
+  --surface:#121215;
+  --surface-hover:#18181d;
+  --ink:#f4f4f6;
+  --mute:#8e8e98;
+  --line:#242429;
+  --doom:#e62429;
+  --doom-soft:rgba(230,36,41,.14);
+  --on:#ffffff;
+  color-scheme:dark;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg);scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:100vh;
+  background:var(--bg);
+  background-image:radial-gradient(ellipse 80% 40% at 50% -10%, rgba(230,36,41,.12), transparent 60%);
+  color:var(--ink);
+  font:15px/1.45 'Barlow',system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+body:before{
+  content:"";
+  position:fixed;
+  inset:0 0 auto;
+  height:env(safe-area-inset-top,0px);
+  background:var(--bg);
+  z-index:20;
+}
+
+/* Layout */
+main,header div{max-width:640px;margin:auto;padding:0 16px}
+main{padding-bottom:48px}
+
+/* Sticky Minimalist Header */
+header{
+  position:sticky;
+  top:env(safe-area-inset-top,0px);
+  z-index:10;
+  background:rgba(9,9,11,.84);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+  padding:14px 0 12px;
+  animation:slideDown .4s cubic-bezier(.16,1,.3,1) both;
+}
+h1{
+  margin:0;
+  font:700 .72rem 'Barlow',sans-serif;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--mute);
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+h1:before{
+  content:"";
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--doom);
+  box-shadow:0 0 10px var(--doom);
+  animation:pulse 2.4s ease-in-out infinite;
+}
+#left{
+  font:800 2.5rem/1.05 'Barlow Condensed',Impact,sans-serif;
+  letter-spacing:.01em;
+  color:var(--ink);
+  margin:4px 0 8px;
+}
+progress{
+  display:block;
+  width:100%;
+  height:4px;
+  -webkit-appearance:none;
+  appearance:none;
+  border:0;
+  border-radius:99px;
+  overflow:hidden;
+  background:var(--line);
+  margin-bottom:6px;
+}
+progress::-webkit-progress-bar{background:var(--line);border-radius:99px}
+progress::-webkit-progress-value{
+  background:var(--doom);
+  border-radius:99px;
+  transition:width .45s cubic-bezier(.16,1,.3,1);
+}
+progress::-moz-progress-bar{background:var(--doom);border-radius:99px}
+small{color:var(--mute);font-size:.82rem}
+#info{display:block;color:var(--mute);font-size:.8rem}
+
+/* Controls & Navigation */
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button{
+  font:600 .86rem 'Barlow',sans-serif;
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--ink);
+  border-radius:8px;
+  padding:8px 13px;
+  cursor:pointer;
+  transition:background .18s ease,border-color .18s ease,color .18s ease,transform .12s ease;
+}
+button:hover{background:var(--surface-hover);border-color:#3a3a42}
+button:active{transform:scale(.96)}
+button[aria-pressed=true]{
+  background:var(--doom);
+  border-color:var(--doom);
+  color:var(--on);
+  box-shadow:0 4px 14px rgba(230,36,41,.28);
+}
+
+/* Search & Inputs */
+input[type=search],#mine input{
+  font:inherit;
+  width:100%;
+  padding:11px 14px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:var(--surface);
+  color:var(--ink);
+  outline:none;
+  transition:border-color .2s ease,box-shadow .2s ease,background .2s ease;
+}
+#mine input{margin-top:14px}
+input[type=search]::placeholder,#mine input::placeholder{color:var(--mute)}
+input[type=search]:focus,#mine input:focus{
+  border-color:var(--doom);
+  box-shadow:0 0 0 3px var(--doom-soft);
+  background:#151519;
+}
+
+/* Star Filter Fieldset */
+fieldset{
+  margin:12px 0 0;
+  padding:10px 14px 12px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--surface);
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 18px;
+}
+legend{
+  font:600 .72rem 'Barlow',sans-serif;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--mute);
+  padding:0 6px;
+}
+fieldset label{
+  flex:none;
+  display:flex;
+  align-items:center;
+  gap:7px;
+  padding:4px 0;
+  font-size:.9rem;
+  cursor:pointer;
+}
+fieldset input{accent-color:var(--doom);width:16px;height:16px;cursor:pointer}
+
+/* Next Up Hero Card */
+#next{
+  margin-top:16px;
+  padding:18px;
+  border:1px solid var(--line);
+  border-left:3px solid var(--doom);
+  border-radius:10px;
+  background:linear-gradient(135deg,var(--surface),#151012);
+  box-shadow:0 8px 24px rgba(0,0,0,.28);
+  animation:fadeUp .35s cubic-bezier(.16,1,.3,1) both;
+}
+#next:empty{display:none}
+#next small:first-child{
+  display:block;
+  font:700 .7rem 'Barlow',sans-serif;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--doom);
+  margin-bottom:4px;
+}
+#next b{
+  display:block;
+  font:800 1.65rem/1.1 'Barlow Condensed',Impact,sans-serif;
+  letter-spacing:.01em;
+  margin-bottom:4px;
+}
+#next small{
+  display:block;
+}
+#next button{
+  display:block;
+  margin-top:14px;
+  background:var(--doom);
+  border-color:var(--doom);
+  color:var(--on);
+  padding:9px 16px;
+  font-weight:700;
+  box-shadow:0 4px 14px rgba(230,36,41,.25);
+}
+#next button:hover{background:#f02e33;border-color:#f02e33}
+
+/* Checklist */
+ul{list-style:none;padding:0;margin:8px 0 18px}
+li{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  border-bottom:1px solid var(--line);
+  padding:2px 6px;
+  border-radius:6px;
+  transition:background .16s ease,opacity .22s ease;
+  animation:fadeIn .26s ease both;
+}
+li:not(.head):hover{background:var(--surface)}
+li.head{
+  display:block;
+  margin-top:18px;
+  padding:10px 6px 6px;
+  border-radius:0;
+  font:700 .75rem 'Barlow',sans-serif;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--doom);
+  border-bottom:1px solid rgba(230,36,41,.45);
+}
+label{
+  display:flex;
+  gap:12px;
+  flex:1;
+  padding:10px 0;
+  align-items:center;
+  cursor:pointer;
+}
+li span{
+  display:block;
+  font-weight:600;
+  font-size:.97rem;
+  transition:color .22s ease;
+}
+li.seen{opacity:.58}
+li.seen span{
+  text-decoration:line-through;
+  text-decoration-color:var(--doom);
+  color:var(--mute);
+}
+li i{font-style:normal;color:var(--doom);letter-spacing:1px}
+
+/* Custom Minimalist Checkbox */
+li input[type=checkbox]{
+  -webkit-appearance:none;
+  appearance:none;
+  width:24px;
+  height:24px;
+  margin:0;
+  flex:none;
+  border-radius:50%;
+  border:1.5px solid #44444e;
+  background:transparent;
+  display:grid;
+  place-content:center;
+  cursor:pointer;
+  transition:border-color .18s ease,background .18s ease,transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .18s ease;
+}
+li input[type=checkbox]:after{
+  content:'✓';
+  font:700 .8rem/1 sans-serif;
+  color:var(--on);
+  opacity:0;
+  transform:scale(.4);
+  transition:opacity .16s ease,transform .22s cubic-bezier(.34,1.56,.64,1);
+}
+li input[type=checkbox]:hover{border-color:var(--doom)}
+li input[type=checkbox]:checked{
+  background:var(--doom);
+  border-color:var(--doom);
+  box-shadow:0 0 0 3px var(--doom-soft);
+  animation:checkPop .28s cubic-bezier(.34,1.56,.64,1);
+}
+li input[type=checkbox]:checked:after{
+  opacity:1;
+  transform:scale(1);
+}
+
+/* Inline Time Edit Button */
+li button{
+  border:0;
+  background:none;
+  color:var(--mute);
+  font-weight:500;
+  font-size:.84rem;
+  padding:6px 8px;
+  white-space:nowrap;
+  text-decoration:none;
+  border-radius:6px;
+}
+li button:hover{
+  background:var(--surface-hover);
+  color:var(--ink);
+  text-decoration:underline dotted;
+}
+li input[type=number]{
+  font:inherit;
+  font-size:.86rem;
+  padding:5px 8px;
+  border:1px solid var(--doom);
+  border-radius:6px;
+  background:var(--surface);
+  color:var(--ink);
+  outline:none;
+}
+
+[hidden]{display:none!important}
+p{margin:20px 0 0;text-align:center}
+
+/* Keyframes */
+@keyframes slideDown{
+  from{opacity:0;transform:translateY(-8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(4px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes checkPop{
+  0%{transform:scale(.82)}
+  55%{transform:scale(1.16)}
+  100%{transform:scale(1)}
+}
+@keyframes pulse{
+  0%,100%{opacity:1;transform:scale(1)}
+  50%{opacity:.55;transform:scale(.86)}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
 </style></head><body>
 <header><div><h1>Doomsday Countdown</h1><div id="left"></div><progress id="bar" max="1"></progress><small id="info"></small></div></header>
-<main><nav id="tabs"></nav><fieldset id="stars"><legend>Doomsday importance</legend></fieldset><nav><button id="apply">Apply filter</button><button id="clear">Show all stars</button></nav><input type="search" id="q" placeholder="Search titles" aria-label="Search titles"><ul id="list"></ul>
+<main><div id="mine"></div><nav id="tabs"></nav><fieldset id="stars"><legend>Doomsday importance</legend></fieldset><nav><button id="apply">Apply filter</button><button id="clear">Show all stars</button></nav><input type="search" id="q" placeholder="Search titles" aria-label="Search titles"><div id="next"></div><ul id="list"></ul>
 <p><small>Running times are approximate, and series count the whole season. Tap a time to correct it. Ticks are saved in this browser.</small></p></main>
 <script>
 const M=`Iron Man|08|126|4;The Incredible Hulk|08|112|3;Iron Man 2|10|125|3;Thor|11|115|4;Captain America: The First Avenger|11|124|4;One-Shot: The Consultant|11|4|1;One-Shot: A Funny Thing Happened on the Way to Thor’s Hammer|11|4|1;The Avengers|12|143|5;One-Shot: Item 47|12|12|1;Iron Man 3|13|131|2;One-Shot: Agent Carter|13|15|2;Thor: The Dark World|13|112|3;One-Shot: All Hail the King|14|14|2;Captain America: The Winter Soldier|14|136|4;Guardians of the Galaxy|14|121|3;Avengers: Age of Ultron|15|141|4;Ant-Man|15|117|4;Captain America: Civil War|16|147|4;Team Thor: Part 1|16|4|1;Doctor Strange|16|115|4;Team Thor: Part 2|17|5|1;Guardians of the Galaxy Vol. 2|17|136|2;Spider-Man: Homecoming|17|133|3;Thor: Ragnarok|17|130|4;Black Panther|18|134|4;Team Darryl|18|6|1;Avengers: Infinity War|18|149|5;Ant-Man and the Wasp|18|118|4;Captain Marvel|19|123|3;Avengers: Endgame|19|181|5;Spider-Man: Far From Home|19|129|3;WandaVision S1|21|350|4;The Falcon and the Winter Soldier S1|21|320|4;Loki S1|21|280|5;Black Widow|21|134|4;What If…? S1|21|300|3;Shang-Chi|21|132|4;Eternals|21|156|2;Hawkeye S1|21|280|4;Spider-Man: No Way Home|21|148|5;Moon Knight S1|22|290|2;Doctor Strange in the Multiverse of Madness|22|126|5;Ms. Marvel S1|22|270|3;Thor: Love and Thunder|22|119|3;I Am Groot S1|22|20|1;She-Hulk: Attorney at Law|22|300|2;Werewolf by Night|22|53|2;Black Panther: Wakanda Forever|22|161|5;Guardians Holiday Special|22|42|2;Ant-Man and the Wasp: Quantumania|23|125|5;Guardians of the Galaxy Vol. 3|23|150|2;Secret Invasion S1|23|250|2;I Am Groot S2|23|20|1;Loki S2|23|285|5;The Marvels|23|105|5;What If…? S2|23|290|3;Echo S1|24|215|2;X-Men ’97 S1|24|330|3;Deadpool & Wolverine|24|128|5;Agatha All Along|24|350|3;What If…? S3|24|250|2;Your Friendly Neighborhood Spider-Man S1|25|300|1;Captain America: Brave New World|25|118|5;Daredevil: Born Again S1|25|460|2;Thunderbolts*|25|127|5;Ironheart S1|25|290|2;The Fantastic Four: First Steps|25|115|5;Eyes of Wakanda|25|120|2;Marvel Zombies S1|25|130|1;Wonder Man S1|26|260|2;Daredevil: Born Again S2|26|400|2;The Punisher: One Last Kill|26|50|3;X-Men ’97 S2|26|300|3;Spider-Man: Brand New Day|26|145|5;VisionQuest S1|26|360|3;Avengers: Doomsday|26|151|6`;
@@ -43,22 +368,36 @@ let view='Main list',picked=new Set(s.stars||[]);
 const $=i=>document.getElementById(i),mins=x=>s.time[x.k]??x.m,fmt=n=>n<60?n+'m':Math.floor(n/60)+'h '+n%60+'m';
 function el(tag,text){const e=document.createElement(tag);if(text)e.textContent=text;return e}
 function draw(){
-const set=all.filter(x=>views[view](x)&&(!picked.size||picked.has(Math.min(x.r,5)))),sum=a=>a.reduce((n,x)=>n+mins(x),0),done=set.filter(x=>s.seen[x.k]),total=sum(set),left=total-sum(done);
+drawLists();
+const set=all.filter(x=>active&&!edit?s.lists[active].includes(x.k):views[view](x)&&(!picked.size||picked.has(Math.min(x.r,5)))),sum=a=>a.reduce((n,x)=>n+mins(x),0),done=set.filter(x=>s.seen[x.k]),total=sum(set),left=total-sum(done);
 $('left').textContent=!set.length?'No titles':left?fmt(left)+' left':'All watched';$('bar').value=total?1-left/total:0;
 $('info').textContent=`${done.length} of ${set.length} watched, ${fmt(total-left)} of ${fmt(total)}. About ${Math.ceil(left/120)} days at 2 hours a day.`;
-$('tabs').replaceChildren(...Object.keys(views).map(v=>{const b=el('button',v);b.setAttribute('aria-pressed',v==view);b.onclick=()=>{view=v;draw()};return b}));
+$('tabs').replaceChildren(...Object.keys(views).map(v=>{const b=el('button',v);b.setAttribute('aria-pressed',v==view&&(!active||!!edit));b.onclick=()=>{view=v;if(!edit)open(null);else draw()};return b}));
+$('stars').hidden=$('apply').parentNode.hidden=!!active&&!edit;
+if(edit){const p=all.filter(x=>edit.picks.has(x.k));$('left').textContent=fmt(sum(p))+' picked';$('info').textContent=p.length+' titles in this list. Tick the ones you plan to watch, then save.'}
 const q=$('q').value.toLowerCase();
+const n=!edit&&set.find(x=>!s.seen[x.k]);$('next').replaceChildren();
+if(n){const b=el('button','Mark as watched');b.onclick=()=>{s.seen[n.k]=true;save();draw()};$('next').append(el('small','Next up'),el('b',n.t),el('small',fmt(mins(n))+', '+n.y),b)}
 let last='';const group=x=>x.g=='l'?'Legacy TV':x.g=='n'?'Non-MCU films':'Phase '+[0,9,17,31,49,66].filter(n=>n<=all.indexOf(x)).length;
 $('list').replaceChildren(...set.filter(x=>x.t.toLowerCase().includes(q)).flatMap(x=>{
 const li=el('li'),lab=el('label'),c=el('input'),d=el('div'),b=el('button',fmt(mins(x)));
-c.type='checkbox';c.checked=!!s.seen[x.k];li.className=c.checked?'seen':'';
-c.onchange=()=>{s.seen[x.k]=c.checked;save();draw()};
-d.append(el('span',x.t),el('small',x.y+', '+(x.r>5?'the film itself':'★'.repeat(x.r))));lab.append(c,d);
+c.type='checkbox';c.checked=edit?edit.picks.has(x.k):!!s.seen[x.k];li.className=!edit&&c.checked?'seen':'';
+c.onchange=()=>{if(edit)edit.picks[c.checked?'add':'delete'](x.k);else{s.seen[x.k]=c.checked;save()}draw()};
+const meta=el('small',x.y+', ');meta.append(x.r>5?'the film itself':el('i','★'.repeat(x.r)));d.append(el('span',x.t),meta);lab.append(c,d);
 b.setAttribute('aria-label','Change running time of '+x.t);
 b.onclick=()=>{const i=el('input');i.type='number';i.min=1;i.value=mins(x);i.style.width='5em';i.setAttribute('aria-label','Minutes');i.onchange=()=>{if(+i.value>0)s.time[x.k]=Math.round(+i.value);save();draw()};i.onblur=()=>setTimeout(draw);b.replaceWith(i);i.focus()};
 li.append(lab,b);const name=group(x);if(name==last)return[li];last=name;const h=el('li',name);h.className='head';return[h,li]}))}
 const boxes=[5,4,3,2,1].map(n=>{const l=el('label'),c=el('input');c.type='checkbox';c.value=n;c.checked=picked.has(n);l.append(c,n+'★');$('stars').append(l);return c});
 const apply=()=>{picked=new Set(boxes.filter(c=>c.checked).map(c=>+c.value));s.stars=[...picked];save();draw()};
 $('apply').onclick=apply;$('clear').onclick=()=>{boxes.forEach(c=>c.checked=false);apply()};
+s.lists=s.lists||{};let active=s.lists[s.active]?s.active:null,edit=null;
+function open(name){active=s.active=name;edit=null;save();draw()}
+function btn(text,fn,on){const b=el('button',text);b.onclick=fn;if(on!==undefined)b.setAttribute('aria-pressed',on);return b}
+function drawLists(){const box=$('mine'),row=el('nav');box.replaceChildren(row);
+if(!edit){Object.keys(s.lists).forEach(k=>row.append(btn(k,()=>open(k),k==active)));row.append(btn('Create new list',()=>{edit={name:'',picks:new Set()};draw()}));if(active)row.append(btn('Edit list',()=>{edit={old:active,name:active,picks:new Set(s.lists[active])};draw()}));return}
+const name=el('input');name.placeholder='List name';name.setAttribute('aria-label','List name');name.value=edit.name;name.oninput=()=>edit.name=name.value;box.prepend(name);
+const fill=r=>()=>{all.filter(x=>x.g=='m'&&x.r>=r).forEach(x=>edit.picks.add(x.k));draw()};
+row.append(btn('Add all 5★',fill(5)),btn('Add 4★ and 5★',fill(4)),btn('Save list',()=>{let k=edit.name.trim()||'My list';const base=k;for(let i=2;s.lists[k]&&k!=edit.old;i++)k=base+' '+i;if(edit.old)delete s.lists[edit.old];s.lists[k]=[...edit.picks];open(k)}),btn('Cancel',()=>{edit=null;draw()}));
+if(edit.old){const d=btn('Delete list',()=>{if(d.textContent=='Delete list'){d.textContent='Tap again to delete';return}delete s.lists[edit.old];open(null)});row.append(d)}}
 $('q').oninput=draw;draw();
 </script></body></html>
