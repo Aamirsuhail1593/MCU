@@ -100,7 +100,36 @@ progress::-webkit-progress-value{
 }
 progress::-moz-progress-bar{background:var(--doom);border-radius:99px}
 small{color:var(--mute);font-size:.82rem}
-#info{display:block;color:var(--mute);font-size:.8rem}
+.info-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:0;
+  margin:0;
+}
+#info{display:block;color:var(--mute);font-size:.8rem;flex:1}
+
+/* Icon-only Reset Button below countdown bar */
+#reset{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:none;
+  width:30px;
+  height:30px;
+  padding:0;
+  border-radius:7px;
+  color:var(--mute);
+  border:1px solid var(--line);
+  background:transparent;
+}
+#reset svg{width:15px;height:15px;display:block}
+#reset:hover{
+  color:var(--doom);
+  border-color:rgba(230,36,41,.5);
+  background:var(--doom-soft);
+}
 
 /* Controls & Navigation */
 nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
@@ -201,6 +230,11 @@ fieldset input{accent-color:var(--doom);width:16px;height:16px;cursor:pointer}
 #next small{
   display:block;
 }
+#next i{
+  font-style:normal;
+  color:var(--doom);
+  letter-spacing:1px;
+}
 #next button{
   display:block;
   margin-top:14px;
@@ -223,7 +257,6 @@ li{
   padding:2px 6px;
   border-radius:6px;
   transition:background .16s ease,opacity .22s ease;
-  animation:fadeIn .26s ease both;
 }
 li:not(.head):hover{background:var(--surface)}
 li.head{
@@ -335,10 +368,6 @@ p{margin:20px 0 0;text-align:center}
   from{opacity:0;transform:translateY(10px)}
   to{opacity:1;transform:translateY(0)}
 }
-@keyframes fadeIn{
-  from{opacity:0;transform:translateY(4px)}
-  to{opacity:1;transform:translateY(0)}
-}
 @keyframes checkPop{
   0%{transform:scale(.82)}
   55%{transform:scale(1.16)}
@@ -352,7 +381,7 @@ p{margin:20px 0 0;text-align:center}
   *{animation:none!important;transition:none!important}
 }
 </style></head><body>
-<header><div><h1>Doomsday Countdown</h1><div id="left"></div><progress id="bar" max="1"></progress><small id="info"></small></div></header>
+<header><div><h1>Doomsday Countdown</h1><div id="left"></div><progress id="bar" max="1"></progress><div class="info-row"><small id="info"></small><button id="reset" type="button" aria-label="Reset progress" title="Reset progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button></div></div></header>
 <main><div id="mine"></div><nav id="tabs"></nav><fieldset id="stars"><legend>Doomsday importance</legend></fieldset><nav><button id="apply">Apply filter</button><button id="clear">Show all stars</button></nav><input type="search" id="q" placeholder="Search titles" aria-label="Search titles"><div id="next"></div><ul id="list"></ul>
 <p><small>Running times are approximate, and series count the whole season. Tap a time to correct it. Ticks are saved in this browser.</small></p></main>
 <script>
@@ -377,7 +406,7 @@ $('stars').hidden=$('apply').parentNode.hidden=!!active&&!edit;
 if(edit){const p=all.filter(x=>edit.picks.has(x.k));$('left').textContent=fmt(sum(p))+' picked';$('info').textContent=p.length+' titles in this list. Tick the ones you plan to watch, then save.'}
 const q=$('q').value.toLowerCase();
 const n=!edit&&set.find(x=>!s.seen[x.k]);$('next').replaceChildren();
-if(n){const b=el('button','Mark as watched');b.onclick=()=>{s.seen[n.k]=true;save();draw()};$('next').append(el('small','Next up'),el('b',n.t),el('small',fmt(mins(n))+', '+n.y),b)}
+if(n){const b=el('button','Mark as watched');b.onclick=()=>{s.seen[n.k]=true;save();draw()};const meta=el('small',fmt(mins(n))+', '+n.y+', ');meta.append(n.r>5?'the film itself':el('i','★'.repeat(n.r)));$('next').append(el('small','Next up'),el('b',n.t),meta,b)}
 let last='';const group=x=>x.g=='l'?'Legacy TV':x.g=='n'?'Non-MCU films':'Phase '+[0,9,17,31,49,66].filter(n=>n<=all.indexOf(x)).length;
 $('list').replaceChildren(...set.filter(x=>x.t.toLowerCase().includes(q)).flatMap(x=>{
 const li=el('li'),lab=el('label'),c=el('input'),d=el('div'),b=el('button',fmt(mins(x)));
@@ -390,6 +419,7 @@ li.append(lab,b);const name=group(x);if(name==last)return[li];last=name;const h=
 const boxes=[5,4,3,2,1].map(n=>{const l=el('label'),c=el('input');c.type='checkbox';c.value=n;c.checked=picked.has(n);l.append(c,n+'★');$('stars').append(l);return c});
 const apply=()=>{picked=new Set(boxes.filter(c=>c.checked).map(c=>+c.value));s.stars=[...picked];save();draw()};
 $('apply').onclick=apply;$('clear').onclick=()=>{boxes.forEach(c=>c.checked=false);apply()};
+$('reset').onclick=()=>{if(!confirm('Reset all watched progress? This will untick every title.'))return;s.seen={};save();draw()};
 s.lists=s.lists||{};let active=s.lists[s.active]?s.active:null,edit=null;
 function open(name){active=s.active=name;edit=null;save();draw()}
 function btn(text,fn,on){const b=el('button',text);b.onclick=fn;if(on!==undefined)b.setAttribute('aria-pressed',on);return b}
