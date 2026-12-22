@@ -328,32 +328,13 @@ li input[type=checkbox]:checked:after{
   transform:scale(1);
 }
 
-/* Inline Time Edit Button */
-li button{
-  border:0;
-  background:none;
+/* Read-only Time Duration */
+li small.dur{
   color:var(--mute);
   font-weight:500;
   font-size:.84rem;
   padding:6px 8px;
   white-space:nowrap;
-  text-decoration:none;
-  border-radius:6px;
-}
-li button:hover{
-  background:var(--surface-hover);
-  color:var(--ink);
-  text-decoration:underline dotted;
-}
-li input[type=number]{
-  font:inherit;
-  font-size:.86rem;
-  padding:5px 8px;
-  border:1px solid var(--doom);
-  border-radius:6px;
-  background:var(--surface);
-  color:var(--ink);
-  outline:none;
 }
 
 [hidden]{display:none!important}
@@ -383,7 +364,7 @@ p{margin:20px 0 0;text-align:center}
 </style></head><body>
 <header><div><h1>Doomsday Countdown</h1><div id="left"></div><progress id="bar" max="1"></progress><div class="info-row"><small id="info"></small><button id="reset" type="button" aria-label="Reset progress" title="Reset progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button></div></div></header>
 <main><div id="mine"></div><nav id="tabs"></nav><fieldset id="stars"><legend>Doomsday importance</legend></fieldset><nav><button id="apply">Apply filter</button><button id="clear">Show all stars</button></nav><input type="search" id="q" placeholder="Search titles" aria-label="Search titles"><div id="next"></div><ul id="list"></ul>
-<p><small>Running times are approximate, and series count the whole season. Tap a time to correct it. Ticks are saved in this browser.</small></p></main>
+<p><small>Running times are approximate, and series count the whole season. Ticks are saved in this browser.</small></p></main>
 <script>
 const M=`Iron Man|08|126|4;The Incredible Hulk|08|112|3;Iron Man 2|10|125|3;Thor|11|115|4;Captain America: The First Avenger|11|124|4;One-Shot: The Consultant|11|4|1;One-Shot: A Funny Thing Happened on the Way to Thor’s Hammer|11|4|1;The Avengers|12|143|5;One-Shot: Item 47|12|12|1;Iron Man 3|13|131|2;One-Shot: Agent Carter|13|15|2;Thor: The Dark World|13|112|3;One-Shot: All Hail the King|14|14|2;Captain America: The Winter Soldier|14|136|4;Guardians of the Galaxy|14|121|3;Avengers: Age of Ultron|15|141|4;Ant-Man|15|117|4;Captain America: Civil War|16|147|4;Team Thor: Part 1|16|4|1;Doctor Strange|16|115|4;Team Thor: Part 2|17|5|1;Guardians of the Galaxy Vol. 2|17|136|2;Spider-Man: Homecoming|17|133|3;Thor: Ragnarok|17|130|4;Black Panther|18|134|4;Team Darryl|18|6|1;Avengers: Infinity War|18|149|5;Ant-Man and the Wasp|18|118|4;Captain Marvel|19|123|3;Avengers: Endgame|19|181|5;Spider-Man: Far From Home|19|129|3;WandaVision S1|21|350|4;The Falcon and the Winter Soldier S1|21|320|4;Loki S1|21|280|5;Black Widow|21|134|4;What If…? S1|21|300|3;Shang-Chi|21|132|4;Eternals|21|156|2;Hawkeye S1|21|280|4;Spider-Man: No Way Home|21|148|5;Moon Knight S1|22|290|2;Doctor Strange in the Multiverse of Madness|22|126|5;Ms. Marvel S1|22|270|3;Thor: Love and Thunder|22|119|3;I Am Groot S1|22|20|1;She-Hulk: Attorney at Law|22|300|2;Werewolf by Night|22|53|2;Black Panther: Wakanda Forever|22|161|5;Guardians Holiday Special|22|42|2;Ant-Man and the Wasp: Quantumania|23|125|5;Guardians of the Galaxy Vol. 3|23|150|2;Secret Invasion S1|23|250|2;I Am Groot S2|23|20|1;Loki S2|23|285|5;The Marvels|23|105|5;What If…? S2|23|290|3;Echo S1|24|215|2;X-Men ’97 S1|24|330|3;Deadpool & Wolverine|24|128|5;Agatha All Along|24|350|3;What If…? S3|24|250|2;Your Friendly Neighborhood Spider-Man S1|25|300|1;Captain America: Brave New World|25|118|5;Daredevil: Born Again S1|25|460|2;Thunderbolts*|25|127|5;Ironheart S1|25|290|2;The Fantastic Four: First Steps|25|115|5;Eyes of Wakanda|25|120|2;Marvel Zombies S1|25|130|1;Wonder Man S1|26|260|2;Daredevil: Born Again S2|26|400|2;The Punisher: One Last Kill|26|50|3;X-Men ’97 S2|26|300|3;Spider-Man: Brand New Day|26|145|5;VisionQuest S1|26|360|3;Avengers: Doomsday|26|151|6`;
 const L=`Agents of S.H.I.E.L.D. S1|13|950|2;Agents of S.H.I.E.L.D. S2|14|950|1;Agent Carter S1|15|340|2;Daredevil S1|15|700|3;Agents of S.H.I.E.L.D. S3|15|950|1;Jessica Jones S1|15|680|2;Agent Carter S2|16|430|2;Daredevil S2|16|700|3;Agents of S.H.I.E.L.D. S4|16|950|1;Luke Cage S1|16|700|2;Iron Fist S1|17|720|1;The Defenders|17|400|2;Inhumans|17|345|1;The Punisher S1|17|690|3;Runaways S1|17|500|1;Agents of S.H.I.E.L.D. S5|17|950|1;Jessica Jones S2|18|680|1;Cloak & Dagger S1|18|440|1;Luke Cage S2|18|750|1;Iron Fist S2|18|520|1;Daredevil S3|18|690|3;Runaways S2|18|620|1;The Punisher S2|19|690|2;Cloak & Dagger S2|19|440|1;Agents of S.H.I.E.L.D. S6|19|560|1;Jessica Jones S3|19|680|1;Runaways S3|19|480|1;Agents of S.H.I.E.L.D. S7|20|560|1;Helstrom|20|480|1`;
@@ -409,12 +390,11 @@ const n=!edit&&set.find(x=>!s.seen[x.k]);$('next').replaceChildren();
 if(n){const b=el('button','Mark as watched');b.onclick=()=>{s.seen[n.k]=true;save();draw()};const meta=el('small',fmt(mins(n))+', '+n.y+', ');meta.append(n.r>5?'the film itself':el('i','★'.repeat(n.r)));$('next').append(el('small','Next up'),el('b',n.t),meta,b)}
 let last='';const group=x=>x.g=='l'?'Legacy TV':x.g=='n'?'Non-MCU films':'Phase '+[0,9,17,31,49,66].filter(n=>n<=all.indexOf(x)).length;
 $('list').replaceChildren(...set.filter(x=>x.t.toLowerCase().includes(q)).flatMap(x=>{
-const li=el('li'),lab=el('label'),c=el('input'),d=el('div'),b=el('button',fmt(mins(x)));
+const li=el('li'),lab=el('label'),c=el('input'),d=el('div'),b=el('small',fmt(mins(x)));
+b.className='dur';
 c.type='checkbox';c.checked=edit?edit.picks.has(x.k):!!s.seen[x.k];li.className=!edit&&c.checked?'seen':'';
 c.onchange=()=>{if(edit)edit.picks[c.checked?'add':'delete'](x.k);else{s.seen[x.k]=c.checked;save()}draw()};
 const meta=el('small',x.y+', ');meta.append(x.r>5?'the film itself':el('i','★'.repeat(x.r)));d.append(el('span',x.t),meta);lab.append(c,d);
-b.setAttribute('aria-label','Change running time of '+x.t);
-b.onclick=()=>{const i=el('input');i.type='number';i.min=1;i.value=mins(x);i.style.width='5em';i.setAttribute('aria-label','Minutes');i.onchange=()=>{if(+i.value>0)s.time[x.k]=Math.round(+i.value);save();draw()};i.onblur=()=>setTimeout(draw);b.replaceWith(i);i.focus()};
 li.append(lab,b);const name=group(x);if(name==last)return[li];last=name;const h=el('li',name);h.className='head';return[h,li]}))}
 const boxes=[5,4,3,2,1].map(n=>{const l=el('label'),c=el('input');c.type='checkbox';c.value=n;c.checked=picked.has(n);l.append(c,n+'★');$('stars').append(l);return c});
 const apply=()=>{picked=new Set(boxes.filter(c=>c.checked).map(c=>+c.value));s.stars=[...picked];save();draw()};
